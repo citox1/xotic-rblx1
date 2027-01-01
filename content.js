@@ -1,12 +1,13 @@
-/* ASHIRA content. This is the file you edit: settings, games, guides, tier lists, codes and FAQs.
+/* XOTIC content. This is the file you edit: settings, games, guides, tier lists, codes and FAQs.
    The design and behaviour live in the other files. */
 "use strict";
 
 /* =====================================================================
    1. YOUR SETTINGS  (edit these)
-   Leave optional values blank until real contact or community details are available.
+   Leave a value as "" to hide it or show "Coming Soon".
    ===================================================================== */
 const CONFIG = {
+  youtubeUrl: "",          // e.g. "https://www.youtube.com/@yourchannel"
   email: "",               // e.g. "hello@yourdomain.com"
   social: {                // only filled-in links are shown
     Discord: "",
@@ -26,27 +27,27 @@ const CONFIG = {
 const noRedeem = () => ({ steps:[], source:"", checked:"" });
 const GAMES = [
   { id:"jujutsu-zero", name:"Jujutsu Zero", lastUpdated:"", redeem:noRedeem(),
-    overview:"A game hub for build notes, progression guidance and challenge ideas.",
-    intro:["Start with the questions that matter in your first few sessions: what to work on now, what can safely wait, and which choices deserve a second thought before you commit to them.",
+    overview:"The planned home for XOTIC's notes on builds, progression and challenge runs.",
+    intro:["XOTIC's Jujutsu Zero coverage will start with the questions that matter in your first few sessions: what to work on now, what can safely wait, and which choices deserve a second thought before you commit to them.",
       "From there, the hub is meant to grow into build notes and challenge write-ups. We want each one to say what was tested, how it was tested and where it fell short, so you can judge whether the advice suits the way you play."],
     plans:["A starting route for new players","Build notes that explain the trade-offs","Challenge attempts, including the ones that fail"] },
   { id:"blox-fruits", name:"Blox Fruits", lastUpdated:"", redeem:noRedeem(),
-    overview:"A game hub for routes, fruit experiments and challenge ideas.",
+    overview:"The planned home for XOTIC's routes, fruit experiments and challenge runs.",
     intro:["Good Blox Fruits advice depends heavily on where you are in the game. A tip that helps a veteran can be useless, or expensive, for someone who joined last week, so this hub will say who each guide is written for.",
       "Expect route notes, side-by-side experiments and challenge runs with their rules stated up front. Game facts will appear once they have a source and a date attached."],
     plans:["Progression routes labeled by stage","Side-by-side fruit experiments","Challenge runs with clear rules"] },
   { id:"anime-expeditions", name:"Anime Expeditions", lastUpdated:"", redeem:noRedeem(),
-    overview:"A game hub for team ideas and stage walkthroughs.",
+    overview:"The planned home for XOTIC's team ideas and stage walkthroughs.",
     intro:["A strong team is easier to copy than to understand. Our aim for Anime Expeditions is to explain what each slot in a lineup is doing, so you can swap in what you own instead of chasing someone else's collection.",
       "Stage walkthroughs will sit alongside those team notes. Where a clear depends on something rare, we intend to say so plainly and look for a more accessible option."],
     plans:["Team ideas explained slot by slot","Stage walkthroughs","Lower-cost alternatives where they exist"] },
   { id:"slayer-2", name:"Slayer 2", lastUpdated:"", redeem:noRedeem(),
-    overview:"A game hub for progression notes and boss attempts.",
+    overview:"The planned home for XOTIC's progression notes and boss attempts.",
     intro:["This hub is for players who want to know why an attempt went wrong. The plan is to pair progression notes with boss runs that show the mistakes as clearly as the eventual win.",
       "We'd rather publish a short, checked note than a long one built on guesses. Until something has been confirmed, you'll find it marked as a placeholder."],
     plans:["Progression checklists","Boss attempt breakdowns","Notes on what changed after updates, with sources"] },
   { id:"broken-blade", name:"Broken Blade", lastUpdated:"", redeem:noRedeem(),
-    overview:"A game hub for first impressions and practice drills.",
+    overview:"The planned home for XOTIC's first impressions and practice drills.",
     intro:["We're starting Broken Blade from the beginning, and the coverage should reflect that. First impressions will be presented as impressions: what felt clear, what was confusing and what we'd try next.",
       "Practice drills will follow. Each one should target a single habit and be short enough to repeat before a normal session."],
     plans:["Honest first impressions","Short practice drills","A beginner checklist once facts are confirmed"] }
@@ -201,7 +202,7 @@ const SAMPLE_ENTRIES = [
 const makeTierList = (game, title, noun) => ({
   id: game + "-sample", game, title, status:"demo", updated:"",
   criteria:"Sample criteria: ease of use, consistency and team value.",
-  intro:[`This page shows how an ASHIRA ${noun.toLowerCase()} ranking will be laid out. The six names are fictional, so use it to judge the format and not to make a choice in game.`,
+  intro:[`This page shows how an XOTIC ${noun.toLowerCase()} ranking will be laid out. The six names are fictional, so use it to judge the format and not to make a choice in game.`,
     "A finished list will state the game version it was tested on, then explain each placement well enough for you to disagree with it."],
   measures:[["Ease of use","How quickly a typical player can get a reasonable result."],["Consistency","How often it performs as expected across repeated attempts."],["Team value","What it adds for the people or units around it."]],
   limits:["No real testing sits behind these placements.","A single ranking can't reflect every level, mode or play style.","Updates can change a real ranking, so always check its date."],
@@ -218,24 +219,35 @@ const TIERLISTS = [
 /* ---------------- Codes ----------------
    status: "working", "expired" or "unverified".  checked: "" until you test it.
    For a real code, set sample:false. */
-const CODES = [];
+const CODES = [
+  { game:"jujutsu-zero",      code:"SAMPLE-JZ-ONE", reward:"Example reward", status:"working",    checked:"", sample:true },
+  { game:"jujutsu-zero",      code:"SAMPLE-JZ-OLD", reward:"Example reward", status:"expired",    checked:"", sample:true },
+  { game:"blox-fruits",       code:"SAMPLE-BF-ONE", reward:"Example reward", status:"working",    checked:"", sample:true },
+  { game:"blox-fruits",       code:"SAMPLE-BF-NEW", reward:"Example reward", status:"unverified", checked:"", sample:true },
+  { game:"anime-expeditions", code:"SAMPLE-AE-NEW", reward:"Example reward", status:"unverified", checked:"", sample:true },
+  { game:"slayer-2",          code:"SAMPLE-S2-OLD", reward:"Example reward", status:"expired",    checked:"", sample:true }
+];
 
 /* ---------------- FAQ ----------------
-   short = what Ask Ashira replies with.  full = paragraphs on the FAQ page. */
+   short = what Ask Xotic replies with.  full = paragraphs on the FAQ page. */
 const hasSocial = () => Object.values(CONFIG.social).some(Boolean);
 const faq = (id, q, short, ...more) => ({ id, q, short, full:[short, ...more] });
 const FAQS = [
-  faq("about","What is ASHIRA?","ASHIRA is an independent Roblox guide and game discovery platform.",
-    "It brings together practical guides, demonstration rankings and game hubs. Material is labelled clearly so readers can tell general examples from information checked against named sources."),
-  faq("games","Which games does ASHIRA cover?","The game hubs show the current example collection.",
-    "The hubs organise guides, rankings and game-specific notes. Their presence does not imply a fixed publishing schedule or an official relationship with the game developers."),
-  faq("updates","How often are guides updated?","There is no fixed update schedule.",
-    "Where a guide has been checked against sources, it shows the date of that check. An undated demo article is general advice, not a claim about the current game version."),
-  faq("real","Are the rankings and codes real?","Rankings marked Demo use fictional entries to show the format. No sample codes are listed as redeemable.",
-    "A guide is marked verified only when it lists its sources and the date they were checked. If no reliable code information is available, the page says so rather than inventing codes."),
-  faq("suggest","How can I suggest a guide?", CONFIG.email ? "Email your idea to " + CONFIG.email + "." : "A contact address has not been published yet.",
-    "A helpful suggestion names the game, describes where you are stuck and says what you have already tried."),
-  faq("official","Is ASHIRA connected to Roblox?","No. ASHIRA is an independent fan project.",
-    "It is not affiliated with or endorsed by Roblox Corporation or any game developer. Game names belong to their owners.")
+  faq("who","Who is XOTIC?","XOTIC is an upcoming Roblox gaming creator, with this site as its written home.",
+    "The focus is entertaining gameplay, useful guides, creative challenges and memorable sessions. The channel and the publication are both at the start, so you won't find claims here about a history we don't have."),
+  faq("games","What games will XOTIC cover?","The final lineup hasn't been announced.",
+    "Jujutsu Zero, Blox Fruits, Anime Expeditions, Slayer 2 and Broken Blade appear as example hubs. They show how coverage will be organised and aren't a promised schedule."),
+  faq("launch","When will the YouTube channel launch?", CONFIG.youtubeUrl ? "The channel is linked from this site. Use the Watch XOTIC button." : "No launch date has been announced yet.",
+    "Official news will appear here. Treat a date you see elsewhere with caution unless XOTIC has published it."),
+  faq("updates","How often will guides be updated?","No update schedule has been promised.",
+    "Where a guide has been checked against sources, it shows the date of that check. An undated demo article should be read as general advice, not as current game information."),
+  faq("real","Are the codes and rankings on this site real?","Anything marked sample or demo is made up to show the layout.",
+    "Sample codes won't redeem and demo rankings use fictional names. A guide is marked verified only when it lists its sources and the date they were checked."),
+  faq("join","How can I join the community?", hasSocial() ? "Use the official links on the Community page." : "Official community links haven't been published yet.",
+    "When they exist, the Community page is where you'll find them. Don't share account details with anyone who says they represent XOTIC."),
+  faq("suggest","How can I suggest a guide?", CONFIG.email ? "Email your idea to " + CONFIG.email + "." : "A contact address hasn't been published yet. It will appear on the Contact page.",
+    "A helpful suggestion names the game, describes where you're stuck and says what you've already tried."),
+  faq("official","Is XOTIC connected to Roblox?","No. XOTIC is an independent fan project.",
+    "It isn't affiliated with or endorsed by Roblox Corporation or any game developer. Game names belong to their owners.")
 ];
 

@@ -1,4 +1,4 @@
-/* ASHIRA engine: a small WebGL 2 renderer written for this site. No libraries, no downloads.
+/* XOTIC engine: a small WebGL 2 renderer written for this site. No libraries, no downloads.
    journey.js describes each frame as a list of items; this file draws them.
    Sections: 1 math, 2 letter shapes, 3 geometry, 4 shaders, 5 renderer. */
 (function(){
@@ -65,7 +65,6 @@ const SHAPES = {
   iL:{ o:[[-1.2,-5],[.3,-5],[.3,5],[-1.2,5]] },
   iR:{ o:[[-.3,-5],[1.2,-5],[1.2,5],[-.3,5]] },
   C:{ o:cShape },
-  cCap:{ o:[[4.4-S,-3.4],[4.4,-3.4],[4.4,3.4],[4.4-S,3.4]] },
   E:{ o:[[-3.2,-5],[3.2,-5],[3.2,-5+S],[-3.2+S,-5+S],[-3.2+S,-S/2],[2.4,-S/2],[2.4,S/2],[-3.2+S,S/2],[-3.2+S,5-S],[3.2,5-S],[3.2,5],[-3.2,5]] },
   L:{ o:[[-3,-5],[3,-5],[3,-5+S],[-3+S,-5+S],[-3+S,5],[-3,5]] },
   stem:{ o:stem },
@@ -261,9 +260,12 @@ const CHROME_FS = HEAD+ENV+`
 in vec3 vW, vL, vNL;
 uniform mat4 uModel;
 uniform vec3 uCam;
-uniform float uTime, uDim, uLiquid, uFog, uCurve, uEmit, uEnc, uFloor;
+uniform float uTime, uDim, uLiquid, uFog, uCurve, uEmit, uEnc, uFloor, uCut;
 out vec4 o;
 void main(){
+  // Jagged, block-sized edge where the letter is breaking apart.
+  float edge = uCut + fract(sin(floor(vL.x*2.) * 78.233)*43758.5453)*.5 - .25;
+  if (vL.y > edge) discard;
   vec3 V = normalize(uCam - vW);
   vec3 nl = vNL;
   float flatness = smoothstep(.97, 1., abs(vNL.z));
@@ -282,6 +284,7 @@ void main(){
   col += pow(max(dot(r, normalize(vec3(-.45,.7,.55))), 0.), 260.) * 6.;
   col *= uDim * mix(.72, 1., smoothstep(-1.6, 1.6, vL.z));
   col += uEmit;
+  col += uDim * 1.1 * exp(-(edge - vL.y)*8.) * step(uCut, 5.6);
   float d = length(uCam - vW);
   col *= exp(-d*d*uFog*uFog);
   if (uFloor > -9000.) col *= .3*exp(-max(0., uFloor - vW.y)*.3);
@@ -297,9 +300,9 @@ layout(location=4) in vec4 aRnd;
 layout(location=5) in vec3 aMeta;
 uniform mat4 uViewProj;
 uniform vec3 uSrcAt, uDstAt, uHover;
-uniform float uMorph, uSpacing, uSrcSize, uDstSize, uTime, uHoverSlab, uHoverAmt;
+uniform float uMorph, uSpacing, uSrcSize, uDstSize, uTime, uHoverSlab, uHoverAmt, uFront;
 out vec3 vW, vN;
-out float vLift, vShade;
+out float vLift, vShade, vSpark;
 vec3 turn(vec3 v, vec3 k, float a){ return v*cos(a) + cross(k,v)*sin(a) + k*dot(k,v)*(1.-cos(a)); }
 void main(){
   float p = clamp((uMorph - aRnd.w*.4)/.6, 0., 1.);
@@ -316,6 +319,14 @@ void main(){
   vec3 axis = normalize(aRnd.xyz - .5);
   float ang = burst*(aRnd.x*8. - 4.);
   float size = mix(uSrcSize, uDstSize, p) * (1. - .12*burst);
+  // Freed by the fracture line: each cube kicks out of the letter, tumbles, and hangs loose.
+  float born = clamp((aSrc.y - uFront + (aRnd.x - .5)*.5) / 2.2, 0., 1.);
+  float loose = born*born*(3.-2.*born) * (1. - p);
+  float kick = sin(born*3.14159265) * (1. - p);
+  at += loose*vec3((aRnd.xy - .5)*.9, (aRnd.z - .3)*1.5) + kick*vec3(0., 0., .5 + aRnd.y*1.1);
+  ang += loose*(aRnd.y - .5)*1.3;
+  size *= step(.001, born) * (1. - .16*loose);
+  vSpark = (1. - smoothstep(0., .45, born)) * smoothstep(-6.4, -4.4, uFront) * (1. - p);
   vec3 w = at + turn(aPos*size, axis, ang);
   vW = w; vN = turn(aNrm, axis, ang); vLift = hot*uHoverAmt;
   vShade = mix(1., .22 + .95*smoothstep(-.65, .9, aDst.z), p);
@@ -323,7 +334,7 @@ void main(){
 }`;
 const CUBE_FS = HEAD+ENV+`
 in vec3 vW, vN;
-in float vLift, vShade;
+in float vLift, vShade, vSpark;
 uniform vec3 uCam;
 uniform float uTime, uDim, uFog, uEnc;
 out vec4 o;
@@ -335,6 +346,7 @@ void main(){
   vec3 r = reflect(-V, n);
   vec3 col = envColor(r)*.82 + pow(max(dot(r, normalize(vec3(-.45,.7,.55))), 0.), 180.)*3.;
   col *= uDim*vShade*(1. + vLift*.5);
+  col += vSpark*uDim*.5;
   float d = length(uCam - vW);
   col *= exp(-d*d*uFog*uFog);
   o = vec4(col*uEnc, 1.);
@@ -816,6 +828,7 @@ function create(canvas, opts={}){
     gl.uniform1f(p.u("uCurve"), it.curve === undefined ? 1 : it.curve);
     gl.uniform1f(p.u("uFog"), it.fog === undefined ? f.fog : it.fog);
     gl.uniform1f(p.u("uEmit"), it.emit || 0);
+    gl.uniform1f(p.u("uCut"), it.cut === undefined ? 10000 : it.cut);
     gl.uniform1f(p.u("uFloor"), it.floor === undefined ? -10000 : it.floor);
     elements(meshes[it.mesh]);
   }
@@ -857,7 +870,7 @@ function create(canvas, opts={}){
       if (it.type === "cubes"){
         p = P.cube; use(p, f);
         gl.uniform3fv(p.u("uSrcAt"), it.from); gl.uniform3fv(p.u("uDstAt"), it.to);
-        gl.uniform1f(p.u("uMorph"), it.morph); gl.uniform1f(p.u("uSpacing"), it.spacing);
+        gl.uniform1f(p.u("uFront"), it.front === undefined ? -100 : it.front); gl.uniform1f(p.u("uMorph"), it.morph); gl.uniform1f(p.u("uSpacing"), it.spacing);
         gl.uniform1f(p.u("uSrcSize"), cubes.size); gl.uniform1f(p.u("uDstSize"), CELL*.9);
         gl.uniform1f(p.u("uHoverSlab"), it.hover); gl.uniform1f(p.u("uHoverAmt"), it.hoverAmt);
         gl.uniform3f(p.u("uHover"), it.hoverAt[0], it.hoverAt[1], 0);

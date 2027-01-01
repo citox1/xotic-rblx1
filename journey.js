@@ -1,4 +1,4 @@
-/* ASHIRA journey: scroll position drives the camera through X, O, T, I and C.
+/* XOTIC journey: scroll position drives the camera through X, O, T, I and C.
    Every value on screen is worked out from one number, t (screens scrolled),
    so scrolling backwards plays everything in reverse. */
 (function(){
@@ -141,7 +141,7 @@ const ARMS = { xTL:[-1,1], xTR:[1,1], xBL:[-1,-1], xBR:[1,-1] };
 function letter(items, name, pos, o={}){
   const s = o.scale === undefined ? 1 : o.scale;
   for (const mesh of E.LETTERS[name].parts)
-    items.push({ mesh, pos, rot:o.rot, scale:s, dim:o.dim, fog:o.fog, liquid:o.liquid, curve:o.curve });
+    items.push({ mesh, pos, rot:o.rot, scale:s, dim:o.dim, fog:o.fog, liquid:o.liquid, curve:o.curve, cut:o.cut });
 }
 
 function scene(){
@@ -149,8 +149,24 @@ function scene(){
   const time = clock, tall = L.tall;
   const out = { items, hot:{} };
 
-  /* Opening brand is rendered as the ASHIRA wordmark in the page layer. */
+  /* Opening wordmark. The X splits into four blades that the camera passes between. */
   const a0 = CH[0];
+  if (t < a0+1.75){
+    const open = ss(a0+.72, a0+1.3, t), others = 1 - .72*ss(a0+.25, a0+.95, t), gone = 1-ss(a0+1.45, a0+1.75, t);
+    Object.entries(L.word).forEach(([name, p], i) => {
+      const appear = ss(i*.12, .5+i*.12, intro);
+      const float = Math.sin(time*.55 + i*1.3)*.16*(1-open);
+      const rot = [smy*.05 + Math.sin(time*.31+i)*.018, smx*.09 + Math.sin(time*.23+i*2)*.035, 0];
+      if (name === "X"){
+        if (open < .002) letter(items, "X", [p[0], p[1]+float, 0], { rot, dim:appear*gone, fog:0 });
+        else for (const mesh in ARMS){
+          const [ax,ay] = ARMS[mesh];
+          items.push({ mesh, pos:[p[0]+ax*open*6.4, p[1]+float+ay*open*6.4, -open*(mesh==="xTL"||mesh==="xBR"?2.5:.8)],
+            rot:[rot[0]+ay*open*.55, rot[1]-ax*open*.55, ax*ay*open*.12], dim:appear*gone, fog:0 });
+        }
+      } else letter(items, name, [p[0], p[1]+float, -(1-appear)*6], { rot, dim:appear*others*gone, fog:0 });
+    });
+  }
 
   /* 01 Explore: diamond gateways, a liquid chrome sea, ribbons and a 3D word. */
   if (t > 1.3 && t < CH[0]+2.75){
@@ -208,11 +224,13 @@ function scene(){
 
   /* 03 Transform: the T shatters into cubes that rebuild as five game monoliths. */
   const a2 = CH[2];
-  if (t > a2+.02 && t < a2+.86)
-    letter(items, "T", [x,0,-250], { rot:[0, smx*.05*(1-ss(a2+.5,a2+.85,t)), 0], dim:ss(a2+.02,a2+.36,t), fog:.006, curve:.55 });
-  if (t >= a2+.86 && t < CH[3]+.5){
+  // A bright fracture line sweeps down the T; everything above it has already broken into cubes.
+  const front = mix(6.6, -6.4, clamp((t-a2-.46)/.62));
+  if (t > a2+.02 && t < a2+1.08)
+    letter(items, "T", [x,0,-250], { rot:[0, smx*.05*(1-ss(a2+.2,a2+.46,t)), 0], dim:ss(a2+.02,a2+.36,t), fog:.006, curve:.55, cut:front });
+  if (t > a2+.46 && t < CH[3]+.5){
     const lift = ss(CH[3], CH[3]+.42, t)*26;
-    out.items.push({ type:"cubes", from:[x,0,-250], to:[x, L.slabY+lift, SLAB_Y], morph:ss(a2+.86, a2+1.98, t),
+    out.items.push({ type:"cubes", from:[x,0,-250], to:[x, L.slabY+lift, SLAB_Y], morph:ss(a2+.94, a2+1.98, t), front,
       spacing:L.slabGap, hover:hoverSlab, hoverAmt, hoverAt, dim:1-ss(CH[3]+.1, CH[3]+.45, t) });
     out.hot.slabs = { x, y:L.slabY+lift, gap:L.slabGap };
   }
@@ -257,16 +275,29 @@ function scene(){
   if (netDim > .01)
     items.push({ type:"net", pos:[x,0,-496], rot:[Math.sin(time*.07)*.08 + smy*.06, time*.035 + t*.12 + smx*.12, 0], dim:netDim*.5 });
   if (t > a4+1.1 && t < FIN){
-    const m = L.monoC, show = ss(a4+1.1, a4+1.8, t), close = ss(a4+1.4, a4+2.05, t);
+    const m = L.monoC, show = ss(a4+1.1, a4+1.8, t);
     const pos = [x+m.x, m.y, -500];
     const rot = [Math.sin(time*.2)*.07, -.5 + (t-a4-1.6)*.3 + smx*.2, 0];
     letter(items, "C", pos, { scale:m.s, rot, dim:show, fog:.004 });
-    items.push({ type:"glow", pos:[pos[0],pos[1],-512], size:[18*m.s,18*m.s], dim:show*(.05 + .05*close) });
+    items.push({ type:"glow", pos:[pos[0],pos[1],-512], size:[18*m.s,18*m.s], dim:show*.08 });
     out.hot.mono = { pos };
   }
 
-  /* Finale: preserve the existing atmosphere and transition. */
+  /* Finale: the five letters fly home and become XOTIC again. */
   if (t >= FIN){
+    const from = { X:[-34,15,-24], O:[-12,-22,14], T:[2,26,-18], I:[20,-18,18] };
+    Object.entries(L.word).forEach(([name, p], i) => {
+      const k = ss(FIN+i*.07, FIN+.9+i*.07, t);
+      const home = [x+p[0], p[1], -500];
+      let start, rot0, s0 = 1;
+      if (name === "C"){ const m = L.monoC; start = [x+m.x, m.y, -500]; rot0 = [0, -.5 + (FIN-a4-1.6)*.3, 0]; s0 = m.s; }
+      else { start = [home[0]+from[name][0], home[1]+from[name][1], -500+from[name][2]]; rot0 = [1.6*(i%2?-1:1), 2.4-i, .7*(i%2?1:-1)]; }
+      const pos = start.map((v,n) => mix(v, home[n], k));
+      pos[1] += Math.sin(time*.55+i*1.3)*.16*k;
+      const rot = [mix(rot0[0],smy*.05 + Math.sin(time*.31+i)*.018,k), mix(rot0[1],smx*.09 + Math.sin(time*.23+i*2)*.035,k), mix(rot0[2],0,k)];
+      const dim = name === "C" ? 1 : ss(0,.5,k);
+      letter(items, name, pos, { rot, scale:mix(s0,1,k), dim, fog:0 });
+    });
     items.push({ type:"glow", pos:[x,0,-520], size:[44,17], dim:.07*ss(FIN+.5,FIN+1.4,t) });
     items.push({ type:"ribbons", pos:[x,-2,-548], span:170, amp:10, width:2.4, dim:.3*ss(FIN+.3,FIN+1.2,t), fog:.003 });
   }
@@ -549,7 +580,7 @@ function goStatic(why){
 
 function makeEngine(el){
   try { return E && E.create(el, { low:Math.min(screen.width, screen.height) < 700 || (navigator.deviceMemory || 8) <= 3 }); }
-  catch (error){ console.warn("ASHIRA: 3D is unavailable, showing the flat version.", error); return null; }
+  catch (error){ console.warn("XOTIC: 3D is unavailable, showing the flat version.", error); return null; }
 }
 
 /* ---------- Start ---------- */

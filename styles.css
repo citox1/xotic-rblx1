@@ -1,4 +1,4 @@
-/* ASHIRA styles. Monochrome: black, charcoal, dark silver, silver, white. */
+/* XOTIC styles. Monochrome: black, charcoal, dark silver, silver, white. */
 :root{
   --black:#000; --near:#050505; --char:#111; --dark:#222; --dim:#555;
   --silver:#a5a5a5; --soft:#e6e6e6; --white:#fff;
@@ -105,8 +105,6 @@ body.reading .journey + .publication{margin-top:0;border:0;box-shadow:none}
 
 /* Opening */
 .live .open{text-align:center}
-.ashira-wordmark{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);width:min(82vw,900px);font-family:var(--sans);font-size:clamp(3.1rem,12vw,9rem);font-weight:500;letter-spacing:clamp(.12em,1.2vw,.24em);line-height:1;color:var(--white);text-align:center;text-shadow:0 0 32px rgba(255,255,255,.12);white-space:nowrap;animation:ashira-reveal 1.25s var(--ease) both}
-@keyframes ashira-reveal{from{opacity:0;transform:translate(-50%,-46%) scale(.96);letter-spacing:.32em}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .open .tagline{position:absolute;left:0;right:0;bottom:17vh;margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.6vh,1.8rem);color:var(--soft)}
 .cue{position:absolute;left:0;right:0;bottom:3.5vh;margin:0;display:flex;flex-direction:column;align-items:center;gap:.65rem;font-size:.75rem;color:var(--silver)!important}
 .cue i{display:block;width:1px;height:46px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
@@ -259,7 +257,7 @@ body.at-publication .hud{visibility:hidden}
 .static .figure canvas,.still canvas{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
 .static .open{min-height:100vh;min-height:100svh;text-align:center;justify-items:center}
 .static .open .figure{width:100%;height:clamp(150px,38vh,420px)}
-.static .ashira-wordmark{position:relative;left:auto;top:auto;transform:none;width:auto;font-size:clamp(3rem,14vw,7rem);margin:0 auto;white-space:normal}.open .tagline{position:static}
+.static .open .tagline{position:static}
 .static .static-only{display:inline-flex}
 .static .finale{text-align:center;justify-items:center}
 .static .big{max-width:34ch}
@@ -498,12 +496,13 @@ dialog[open]{animation:fade .45s var(--ease)}
 #results a:hover,#results a:focus-visible{background:var(--white);color:var(--black)}
 #results a:hover small,#results a:focus-visible small{color:var(--black)}
 #results small{color:var(--silver);flex:none}
+#soonDialog{width:min(520px,calc(100% - 2rem));text-align:center;padding:3rem 1.5rem}
 .toast{position:fixed;left:50%;bottom:max(1.5rem,env(safe-area-inset-bottom));transform:translate(-50%,200%);z-index:120;background:var(--white);color:var(--black);padding:.7rem 1.2rem;font-size:.88rem;font-weight:700;width:max-content;max-width:calc(100% - 2rem);text-align:center;visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease)}
 .top{position:fixed;left:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;background:#000;border-color:var(--line);opacity:0;visibility:hidden;transition:.35s}
 .top.show{opacity:1;visibility:visible}
 
-/* Ask Ashira panel */
+/* Ask Xotic panel */
 .chat{position:fixed;right:1rem;bottom:1rem;z-index:80;width:min(400px,calc(100% - 2rem));height:min(620px,calc(100vh - 2rem));height:min(620px,calc(100dvh - 2rem));display:flex;flex-direction:column;background:var(--near);border:1px solid var(--silver);
   opacity:0;visibility:hidden;transform:translateY(30px) scale(.97);transform-origin:bottom right;transition:opacity .35s,transform .5s var(--ease),visibility 0s .5s}
 .chat.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .5s var(--ease)}

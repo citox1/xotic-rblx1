@@ -1,4 +1,4 @@
-/* ASHIRA publication: guides, tier lists, codes, hubs, search, Ask Ashira and navigation.
+/* XOTIC publication: guides, tier lists, codes, hubs, search, Ask Xotic and navigation.
    Your content is in content.js. */
 "use strict";
 
@@ -256,10 +256,11 @@ function renderCodes(){
       <div><code>${esc(c.code)}</code><div class="meta">${c.sample ? '<span class="tag demo">Sample, not real</span>' : ""}<span>${esc(gameName(c.game))}</span></div></div>
       <div class="meta"><span class="tag">${labels[c.status]}${c.sample ? " (example)" : ""}</span><span>${esc(c.reward)}</span><span>Last checked: ${c.checked ? formatDate(c.checked) : "never"}</span></div>
       <button type="button" class="btn small" data-copy="${esc(c.code)}" data-msg="Copied ${esc(c.code)}${c.sample ? " (sample code)" : ""}" aria-label="Copy code ${esc(c.code)}">Copy</button>
-    </div>`).join("") || `<div class="empty">No verified codes are published yet. ASHIRA will not invent codes.</div>`;
-  $("#codeNotice").textContent = CODES.length
-    ? "Check the date and source shown with each code. Entries marked sample are examples only and will not redeem."
-    : "No verified codes are listed yet. ASHIRA will not invent codes or present unverified examples as redeemable.";
+    </div>`).join("") || `<div class="empty">No codes here yet. Try another game or status.</div>`;
+  const samples = CODES.filter(c => c.sample).length;
+  $("#codeNotice").textContent = samples === CODES.length
+    ? "This site has no live data. Every code here is a made-up sample that will not redeem, and the status labels only show how the categories look."
+    : "Status reflects the last check shown on each code, not a live test." + (samples ? " Entries marked sample are made up." : "");
   renderRedeem();
 }
 
@@ -340,7 +341,7 @@ function selectGame(id){
 }
 
 /* =====================================================================
-   8. COMMUNITY, FAQ, CONTACT
+   8. COMMUNITY, FAQ, CONTACT, YOUTUBE
    ===================================================================== */
 function communityMarkup(level){
   const links = Object.entries(CONFIG.social).filter(([,u]) => safeUrl(u));
@@ -352,7 +353,7 @@ function communityMarkup(level){
       <h${level} tabindex="-1">Every game<br>has a story.</h${level}>
       <div class="end">
         <div class="prose">
-          <p>Every player has a run they still talk about: the boss that fell with a sliver of health left, or the plan that collapsed in the first ten seconds. ASHIRA makes room for the lessons in both.</p>
+          <p>Every player has a run they still talk about: the boss that fell with a sliver of health left, or the plan that collapsed in the first ten seconds. XOTIC wants room for both.</p>
           <p>A community here should make people better at the games and pleasant to play them with. That starts early, with the ideas you send and the habits we set.</p>
           ${level === 1 ? `
           <h3>Worth sharing</h3>
@@ -362,7 +363,7 @@ function communityMarkup(level){
         </div>
         ${links.length
           ? `<div class="actions">${links.map(([n,u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("")}</div>`
-          : `<p class="fine">No community links have been published here. Use the contact page for guide suggestions and corrections.</p>
+          : `<p class="fine">Official community links are coming soon. Be careful with anyone claiming to run a XOTIC server before links appear here.</p>
              <div class="actions"><a class="btn" href="#/faq">Read the FAQ</a></div>`}
       </div>
     </div>
@@ -382,22 +383,29 @@ function renderStatic(){
   const topics = [
     ["Suggest a guide", "Name the game, describe where you are stuck and tell us what you have tried. A specific problem makes a better article than a broad topic.", "Guide suggestion"],
     ["Report a correction", "Send the page, the line that is wrong and a source we can check. A screenshot with the date helps.", "Correction"],
-    ["Project enquiries", "Describe the project, the question or the correction, and include a source where relevant.", "Project enquiry"]
+    ["Creator enquiries", "Say who you are, what you have in mind and when you hope to do it. Please include links to your own work.", "Creator enquiry"]
   ];
   const mail = CONFIG.email;
   $("#contactBody").innerHTML = (mail
     ? `<a class="big-mail" href="mailto:${esc(mail)}">${esc(mail)}</a>
        <div class="actions"><a class="btn solid" href="mailto:${esc(mail)}">Write an email</a>
        <button type="button" class="btn" data-copy="${esc(mail)}" data-msg="Email address copied">Copy address</button></div>`
-    : `<p class="big-mail">No contact email is published.</p><p class="lead">Use the guide and FAQ pages for the information currently available.</p>`) +
+    : `<p class="big-mail">Email coming soon.</p><p class="lead">No contact address has been published yet. Here is what to have ready when it is.</p>`) +
     `<div class="prose">${topics.map(([h,text,subject]) => `<h2>${h}</h2><p>${text}</p>` +
       (mail ? `<p><a href="mailto:${esc(mail)}?subject=${encodeURIComponent(subject)}">Email about this</a></p>` : "")).join("")}
       <p class="placeholder">Never send a password, verification code or account cookie. We will not need them.</p>
       <p><a href="#/faq">Read the FAQ</a></p></div>`;
 
-
+  const live = safeUrl(CONFIG.youtubeUrl);
+  $("#ytStatus").textContent = live ? "New videos live on YouTube." : "The YouTube channel is coming soon.";
+  $("#ytBtn").textContent = live ? "Visit the channel" : "YouTube: coming soon";
 }
 
+function openYouTube(){
+  const url = safeUrl(CONFIG.youtubeUrl);
+  if (url) window.open(url, "_blank", "noopener");
+  else $("#soonDialog").showModal();
+}
 
 /* =====================================================================
    9. SITE SEARCH
@@ -408,7 +416,7 @@ const INDEX = [
   ...GAMES.map(g => ({ type:"Game hub", title:g.name, url:"#/hubs/"+g.id, text:[g.overview, ...g.intro].join(" ") })),
   ...CODES.map(c => ({ type:c.sample ? "Sample code" : "Code", title:c.code, url:"#/codes/"+c.game, text:gameName(c.game)+" "+c.reward+" "+c.status })),
   ...FAQS.map(f => ({ type:"FAQ", title:f.q, url:"#/faq", text:f.full.join(" ") })),
-  { type:"Page", title:"Community", url:"#/community", text:"community share suggestions corrections" },
+  { type:"Page", title:"Community", url:"#/community", text:"social discord join" },
   { type:"Page", title:"Contact", url:"#/contact", text:"email suggest" }
 ];
 function searchSite(q){
@@ -423,7 +431,7 @@ function renderSearch(){
   const q = $("#siteSearch").value.trim();
   const found = q ? searchSite(q).slice(0,12) : INDEX.filter(i => i.type === "Game hub");
   $("#results").innerHTML = found.map(i => `<li><a href="${i.url}"><span>${esc(i.title)}</span><small>${i.type}</small></a></li>`).join("")
-    || `<li class="empty">Nothing found. Try a game name, "guides" or "rankings".</li>`;
+    || `<li class="empty">Nothing found. Try a game name, "codes" or "launch".</li>`;
 }
 function openSearch(){
   closeMenu(); closeChat();
@@ -435,15 +443,15 @@ function openSearch(){
 }
 
 /* =====================================================================
-   10. ASK ASHIRA (matches words against the data above; no AI, no network)
+   10. ASK XOTIC (matches words against the data above; no AI, no network)
    ===================================================================== */
-const SUGGESTIONS = ["What is ASHIRA?","Blox Fruits guides","Are there verified codes?","How do I stay safe?"];
+const SUGGESTIONS = ["Who is XOTIC?","When does the channel launch?","Blox Fruits guides","Jujutsu Zero codes","How do I stay safe?"];
 const STOP = new Set("a an the is are was do does did how what when where who why can could i me my you your to of for in on and or with will would show give get tell about any some please there it this that be have has need want".split(" "));
 
 function answer(question){
   const q = question.toLowerCase();
   const link = (label, url) => ({label, url});
-  if (/^\s*(hi|hello|hey|yo)\b/.test(q)) return { text:"Hi. Ask me about guides, tier lists, codes or ASHIRA itself.", links:[] };
+  if (/^\s*(hi|hello|hey|yo)\b/.test(q)) return { text:"Hi. Ask me about guides, tier lists, codes or XOTIC itself.", links:[] };
   if (/(are you|you an?) .*(ai|bot|human|real)/.test(q)) return { text:"I'm not an AI or a person. I'm a small search helper that looks through this site's stored text.", links:[] };
 
   const game = GAMES.find(g => q.includes(g.name.toLowerCase()) || q.includes(g.id));
@@ -451,14 +459,14 @@ function answer(question){
   if (/\bcodes?\b/.test(q)){
     const found = CODES.filter(c => !game || c.game === game.id), n = found.length;
     return { text: n ? `I have ${n} stored code${n>1?"s":""}${game ? " for "+game.name : ""}. ${found.every(c => c.sample) ? "They are made-up samples and will not redeem. " : "Check each status and date. "}I can't check live codes.`
-                     : `No verified codes are listed${game ? " for "+game.name : ""} yet.`, links:[link("Open codes", "#/codes" + (game ? "/"+game.id : ""))] };
+                     : `No codes are stored for ${game.name} yet.`, links:[link("Open codes", "#/codes" + (game ? "/"+game.id : ""))] };
   }
   if (/\b(tier|tiers|best|rank|ranking|meta)\b/.test(q)){
     const lists = TIERLISTS.filter(t => !game || t.game === game.id);
     return { text:"I only have demonstration rankings with placeholder entries, so I can't tell you what is actually best.",
              links: lists.slice(0,3).map(t => link(`${gameName(t.game)} (demo)`, "#/tiers/"+t.id)) };
   }
-  if (/(about|ashira|platform|site)/.test(q)) return { text:FAQS.find(f => f.id === "about").short, links:[link("FAQ","#/faq")] };
+  if (/(launch|youtube|channel|video|release)/.test(q)) return { text:FAQS.find(f => f.id === "launch").short, links:[link("FAQ","#/faq")] };
   if (/(safe|scam|password|robux|hack)/.test(q)){
     const g = GUIDES.find(x => x.category === "Safety");
     if (g) return { text:"Never share your password or verification codes, and turn on 2-Step Verification. Free Robux offers are scams.", links:[link(g.title, "#/guides/"+g.slug)] };
@@ -475,7 +483,7 @@ function answer(question){
   const hits = INDEX.filter(i => i.type !== "FAQ").map(i => ({ i, s: score(i.title)*2 + score(i.text) })).filter(x => x.s).sort((a,b) => b.s-a.s);
   if (best && best.s >= 3) return { text:best.fa, links:[link("FAQ","#/faq")] };
   if (hits.length) return { text:"This is the closest match I found on the site:", links:hits.slice(0,3).map(x => link(x.i.title, x.i.url)) };
-  return { text:"I don't have an answer for that. I only know what is written on this site. Try a game name, \"guides\" or \"rankings\".", links:[] };
+  return { text:"I don't have an answer for that. I only know what is written on this site. Try a game name, \"codes\" or \"launch\".", links:[] };
 }
 
 function addBubble(text, who="bot", links=[]){
@@ -494,7 +502,7 @@ function ask(text){
 }
 function resetChat(){
   $("#log").innerHTML = "";
-  addBubble("Ask me about this site's guides, demo tier lists or game hubs. I search stored text only.");
+  addBubble("Ask me about this site's guides, demo tier lists, sample codes or XOTIC. I search stored text only.");
 }
 let chatOpener;
 function openChat(){
@@ -524,7 +532,7 @@ function setMenu(open){
 }
 const closeMenu = () => setMenu(false);
 
-const J = window.AshiraJourney;
+const J = window.XoticJourney;
 let firstRoute = true, lastPath = "", homeScroll = 0, toBeginning = false, wasReading = false;
 function route(){
   const [page="", param] = location.hash.replace(/^#\/?/,"").split("/");
@@ -560,7 +568,7 @@ function route(){
   $$("[data-nav]").forEach(a => a.dataset.nav === section ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
 
   const heading = reading ? $(".view.active h1") : $("#homeTitle");
-  document.title = !reading || !heading ? "ASHIRA | Roblox Guides & Game Discovery" : `${heading.textContent.trim()} | ASHIRA`;
+  document.title = !reading || !heading ? "XOTIC | Play Beyond the Ordinary" : `${heading.textContent.trim()} | XOTIC`;
 
   // Where to land: a reading page starts at its top. "Home" is the publication,
   // the logo is the beginning, and the back button returns you to where you were.
@@ -619,7 +627,7 @@ function renderJourneyData(){
   $("#slabs").innerHTML = GAMES.map(g => `<a data-slab href="#/hubs/${g.id}"><span>${esc(g.name)}</span></a>`).join("");
   $("#gameLinks").innerHTML = GAMES.map(g => `<li><a href="#/hubs/${g.id}">${esc(g.name)}</a></li>`).join("");
   const n = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
-  $("#counts").innerHTML = [n(GUIDES.length,"guide"), n(TIERLISTS.length,"tier list"), n(CODES.length,"code") + (CODES.length && CODES.every(c => c.sample) ? " (samples)" : ""), n(GAMES.length,"game hub")]
+  $("#counts").innerHTML = [n(GUIDES.length,"guide"), n(TIERLISTS.length,"tier list"), n(CODES.length,"code") + (CODES.every(c => c.sample) ? " (samples)" : ""), n(GAMES.length,"game hub")]
     .map(x => `<span>${x}</span>`).join("");
 }
 
@@ -722,6 +730,7 @@ document.addEventListener("click", e => {
     target.scrollIntoView({ behavior: isCalm() ? "auto" : "smooth" });
   }
   if (t.dataset.copy) copyText(t.dataset.copy, t.dataset.msg || `Copied ${t.dataset.copy} (sample code)`);
+  if (t.hasAttribute("data-youtube")) openYouTube();
   if (t.hasAttribute("data-ask")) openChat();
   if (t.hasAttribute("data-search")) openSearch();
   if (t.hasAttribute("data-menu")) setMenu(true);
