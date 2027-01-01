@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASHIRA | Roblox Guides & Game Discovery</title>
+<meta name="description" content="ASHIRA is a Roblox guide and game discovery platform, with practical guides, transparent rankings and game hubs.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23000'/%3E%3Cpath d='M7 33L20 7L33 33M12 23H28' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Optional web fonts. If they fail to load, the fallbacks in styles.css are used. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Custom ASHIRA wordmark, reused with <use href="#wordmark"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="0 0 260 44">
+    <text x="130" y="34" text-anchor="middle" fill="currentColor"
+      font-family="Manrope, Avenir Next, Segoe UI, sans-serif" font-size="34"
+      font-weight="500" letter-spacing="2.2">ASHIRA</text>
+  </symbol>
+</svg>
+
+<button class="skip" id="skip" type="button">Skip to content</button>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ================= NAVIGATION (reading pages) ================= -->
+<header class="nav" id="nav">
+  <a class="logo" href="#/" aria-label="ASHIRA, back to the beginning"><svg aria-hidden="true"><use href="#wordmark"/></svg></a>
+  <nav aria-label="Main" class="nav-mid">
+    <ul class="links">
+      <li><a href="#/home" data-nav="home">Home</a></li>
+      <li><a href="#/guides" data-nav="guides">Guides</a></li>
+      <li><a href="#/tiers" data-nav="tiers">Tier Lists</a></li>
+      <li><a href="#/codes" data-nav="codes">Codes</a></li>
+      <li><a href="#/hubs" data-nav="hubs">Game Hubs</a></li>
+      <li><a href="#/community" data-nav="community">Community</a></li>
+    </ul>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" type="button" data-search aria-label="Search the site">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+    </button>
+    <button class="btn small ask-btn" type="button" data-ask aria-controls="chat">Ask <span class="long">Ashira</span></button>
+    <button class="icon-btn burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span><i></i><i></i></span></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="All pages">
+  <a href="#/">The journey</a>
+  <a href="#/home" data-nav="home">Home</a>
+  <a href="#/guides" data-nav="guides">Guides</a>
+  <a href="#/tiers" data-nav="tiers">Tier Lists</a>
+  <a href="#/codes" data-nav="codes">Codes</a>
+  <a href="#/hubs" data-nav="hubs">Game Hubs</a>
+  <a href="#/community" data-nav="community">Community</a>
+  <a href="#/faq" data-nav="faq">FAQ</a>
+  <a href="#/contact" data-nav="contact">Contact</a>
+</nav>
+
+<noscript><p style="padding:3rem 1.5rem">This site needs JavaScript. Please switch it on in your browser.</p></noscript>
+
+<main id="main" tabindex="-1">
+
+<!-- =====================================================================
+     THE JOURNEY.  data-in and data-out say when a piece of text appears and
+     leaves, in screens of scrolling from the start of its chapter.
+     data-tin and data-tout override them on tall (phone) screens.
+     ===================================================================== -->
+<section class="journey" id="journey" aria-label="A journey through the letters X, O, T, I and C">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Opening -->
+    <div class="scene open on" data-scene="open">
+      <h1 class="sr" tabindex="-1">ASHIRA. Roblox, understood.</h1>
+      <div class="ashira-wordmark" aria-label="ASHIRA">ASHIRA</div>
+      <p class="tagline" data-in="0" data-out=".16">Roblox, understood.</p>
+      <a class="btn static-only" href="#/home">Go to the publication</a>
+      <p class="cue" data-in="0" data-out=".1" aria-hidden="true">Scroll to travel<i></i></p>
+    </div>
+
+    <!-- 01  X  Explore -->
+    <article class="scene ch ch-x" data-scene="0" aria-labelledby="h-explore">
+      <figure class="figure" data-figure="X"></figure>
+      <i class="shade" data-in="1.4" aria-hidden="true"></i>
+      <p class="marker" data-in=".12" data-out=".82"><span>01</span> Explore</p>
+      <div class="body">
+        <h2 id="h-explore" class="word3d">Explore</h2>
+        <div class="cols">
+          <div class="pages">
+            <p class="big" data-in="1.72" data-tin="1.65" data-tout="2.24">ASHIRA is a place to understand the Roblox games you play: practical guides, clearly explained strategies and game hubs that bring useful information together.</p>
+            <p data-in="1.9" data-tin="2.48">Some of those questions are small. What does this menu do? Which fight should come first? Others take weeks of testing to answer properly. We want to follow all of them far enough to say something useful, and to say plainly when we can't yet.</p>
+          </div>
+          <ul class="pillars" data-in="2.08" data-tin="2.56">
+            <li>Guides that explain why</li>
+            <li>Rankings with reasons</li>
+            <li>Sources with dates</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02  O  Origin -->
+    <article class="scene ch ch-o" data-scene="1" aria-labelledby="h-origin">
+      <figure class="figure" data-figure="O"></figure>
+      <i class="shade" data-in="1.4" aria-hidden="true"></i>
+      <p class="marker" data-in=".1" data-out=".78"><span>02</span> Origin</p>
+      <div class="body">
+        <h2 id="h-origin" data-in="1.55" data-letters>Origin</h2>
+        <div class="pages">
+          <div>
+            <p class="big dropcap" data-in="1.74" data-tout="2.24">ASHIRA begins with a simple idea: game advice should explain not only what to do, but why it works.</p>
+            <p data-in="1.88" data-tin="1.84" data-tout="2.24">The aim is to make complicated things easier to understand. Guides should show their reasoning, rankings should explain their criteria, and anything that has not been checked should be clearly labelled.</p>
+          </div>
+          <div>
+            <blockquote data-in="2.04" data-tin="2.48">A useful guide does more than give an answer. It helps you understand the decision behind it.</blockquote>
+            <p class="small" data-in="2.18" data-tin="2.56">ASHIRA is built around clear explanations and honest labels. Demo material is illustrative, while verified material lists its sources and the date it was checked. Monochrome on purpose: the games bring the color.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03  T  Transform -->
+    <article class="scene ch ch-t" data-scene="2" aria-labelledby="h-transform">
+      <figure class="figure" data-figure="T"></figure>
+      <i class="shade" data-in="1.4" aria-hidden="true"></i>
+      <p class="marker" data-in=".1" data-out=".72"><span>03</span> Transform</p>
+      <div class="body">
+        <h2 id="h-transform" data-in="1.74" data-tin="1.45" data-letters>Transform</h2>
+        <div class="pages">
+          <p data-in="1.9" data-tin="1.75" data-tout="2.24">Five games open the first collection. Each one gets a hub of its own, where a rough idea can turn into a route, a ranking or a challenge with clear rules. Think of these as rooms still being furnished: the structure is here, and the tested material arrives as it's earned.</p>
+          <div class="note">
+            <p data-in="2.06" data-tin="2.48">Pick a monolith to enter its hub. The games shown are examples, and the final lineup hasn't been announced.</p>
+            <p class="counts" data-in="2.16" data-tin="2.54" id="counts"></p>
+          </div>
+        </div>
+      </div>
+      <ul class="game-links" id="gameLinks"></ul>
+    </article>
+
+    <!-- 04  I  Immerse -->
+    <article class="scene ch ch-i" data-scene="3" aria-labelledby="h-immerse">
+      <figure class="figure" data-figure="I"></figure>
+      <i class="shade" data-in="1.4" aria-hidden="true"></i>
+      <p class="marker" data-in=".1" data-out=".72"><span>04</span> Immerse</p>
+      <div class="body">
+        <h2 id="h-immerse" data-in="1.5" data-letters>Immerse</h2>
+        <p class="intro" data-in="1.66" data-tout="1.82">Three doors lead into the publication. Each opens a different way of getting better at a game, and you can walk through any of them now.</p>
+        <div class="doors pages">
+          <div class="door-text" data-door="0" data-in="1.86" data-tin="1.94" data-tout="2.16">
+            <h3><a href="#/guides">Guides</a></h3>
+            <p>Step-by-step articles that explain how something works, what you need first and where people usually go wrong. Verified pieces carry their sources.</p>
+          </div>
+          <div class="door-text" data-door="1" data-in="1.98" data-tin="2.34" data-tout="2.5">
+            <h3><a href="#/tiers">Tier Lists</a></h3>
+            <p>Rankings that show their criteria. Open an entry to read its strengths, weaknesses and the limits of the list. Current lists are demonstrations.</p>
+          </div>
+          <div class="door-text" data-door="2" data-in="2.1" data-tin="2.7">
+            <h3><a href="#/hubs">Game Hubs</a></h3>
+            <p>One home per game, bringing its guides, rankings and codes together, with a clear note of what has not been verified.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05  C  Connect -->
+    <article class="scene ch ch-c" data-scene="4" aria-labelledby="h-connect">
+      <figure class="figure" data-figure="C"></figure>
+      <i class="shade" data-in="1.4" aria-hidden="true"></i>
+      <p class="marker" data-in=".1" data-out=".74"><span>05</span> Connect</p>
+      <div class="body">
+        <h2 id="h-connect" data-in="1.6" data-letters>Connect</h2>
+        <div class="pages">
+          <p class="big" data-in="1.8" data-tin="1.76" data-tout="2.24">Every player has a run they still talk about: the boss that fell with a sliver of health left, or the plan that collapsed in ten seconds. ASHIRA makes room for the lessons in both.</p>
+          <p data-in="1.96" data-tin="2.48">Bring a question you could not find a good answer to, share a useful correction, or suggest a topic that deserves a clearer guide.</p>
+        </div>
+        <div class="actions" data-in="2.14" data-tin="1.9">
+          <a class="btn solid" href="#/guides">Explore guides</a>
+          <a class="btn" href="#/community">Community</a>
+          <a class="btn" href="#/contact">Contact</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Finale -->
+    <div class="scene finale" data-scene="finale">
+      <h2 data-in=".62" data-letters>Step inside.</h2>
+      <div class="actions" data-in=".8">
+        <a class="btn solid" href="#/home">Enter the publication</a>
+        <button class="btn" type="button" data-begin>Replay the journey</button>
+      </div>
+    </div>
+
+    <!-- Clickable areas laid over the 3D objects -->
+    <div class="hotspots slabs" id="slabs"></div>
+    <div class="hotspots portals" id="portals">
+      <a data-portal href="#/guides"><span>Enter Guides</span></a>
+      <a data-portal href="#/tiers"><span>Enter Tier Lists</span></a>
+      <a data-portal href="#/hubs"><span>Enter Game Hubs</span></a>
+    </div>
+
+    <!-- Journey controls -->
+    <div class="hud">
+      <button type="button" class="hud-logo" data-begin aria-label="Back to the beginning"><svg aria-hidden="true"><use href="#wordmark"/></svg></button>
+      <div class="hud-tools">
+        <a class="hud-skip" href="#/home" data-skip>Skip intro</a>
+        <button type="button" class="hud-menu" data-menu aria-controls="menu">Menu</button>
+      </div>
+      <nav class="rail-nav" aria-label="Chapters">
+        <button type="button" data-chapter="0" aria-label="Chapter 1, Explore"><b>X</b><span>Explore</span></button>
+        <button type="button" data-chapter="1" aria-label="Chapter 2, Origin"><b>O</b><span>Origin</span></button>
+        <button type="button" data-chapter="2" aria-label="Chapter 3, Transform"><b>T</b><span>Transform</span></button>
+        <button type="button" data-chapter="3" aria-label="Chapter 4, Immerse"><b>I</b><span>Immerse</span></button>
+        <button type="button" data-chapter="4" aria-label="Chapter 5, Connect"><b>C</b><span>Connect</span></button>
+      </nav>
+      <div class="jline" aria-hidden="true"><i id="jline"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     THE PUBLICATION
+     ===================================================================== -->
+<div class="publication" id="publication">
+
+<section class="view" data-view="home" aria-label="Home">
+  <div class="wrap masthead">
+    <h2 tabindex="-1" id="homeTitle">The ASHIRA<br>library</h2>
+    <div>
+      <p class="lead">Learn how to play smarter, see the reasoning behind each ranking and know what has been checked. Start with the problem in front of you.</p>
+      <button type="button" class="searchline" data-search>Search guides, games and topics<span aria-hidden="true">/</span></button>
+    </div>
+  </div>
+
+  <div class="wrap lead-story" id="leadStory"></div>
+
+  <nav class="wrap index" aria-label="Sections">
+    <a href="#/guides"><strong>Guides</strong><span>Strategies, tutorials and game mechanics, explained from the ground up.</span></a>
+    <a href="#/tiers"><strong>Tier Lists</strong><span>Compare rankings and understand the reasoning behind them.</span></a>
+    <a href="#/codes"><strong>Codes</strong><span>Check whether verified codes are available and read the redemption notes.</span></a>
+    <a href="#/faq"><strong>Questions</strong><span>What is real on this site so far, and how to take part.</span></a>
+  </nav>
+
+  <div class="wrap block">
+    <div class="split">
+      <h2>Every game,<br>one place.</h2>
+      <div class="arrows">
+        <button class="icon-btn" type="button" data-rail="-1" aria-label="Scroll games left">&#8592;</button>
+        <button class="icon-btn" type="button" data-rail="1" aria-label="Scroll games right">&#8594;</button>
+      </div>
+    </div>
+    <p class="lead">Each game gets its own hub, so its guides, rankings and codes stay together. Choose a cover to see what we have planned. Details we haven't confirmed are labeled.</p>
+    <div id="homeHub"></div>
+  </div>
+
+  <div class="wrap block about">
+    <h2>More than<br>just a game.</h2>
+    <div class="prose">
+      <p>ASHIRA is an independent Roblox guide and game discovery platform focused on practical explanations, thoughtful strategy and clearly labelled information.</p>
+      <p>We're at the beginning, so much of this site is still a frame waiting for tested material. We would rather show you an honest placeholder than fill a page with confident guesses.</p>
+      <h3>How to read our labels</h3>
+      <dl class="defs">
+        <dt>Verified</dt><dd>Checked against named sources, with the date of the check.</dd>
+        <dt>Demo</dt><dd>Shows the format or offers general advice. It hasn't been tested in that game.</dd>
+        <dt>Placeholder</dt><dd>Waiting for a reliable source.</dd>
+      </dl>
+      
+    </div>
+  </div>
+  <div id="homeCommunity"></div>
+</section>
+
+<section class="view" data-view="guides" aria-label="Guides">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Guides</h1>
+        <p class="lead">Strategy explained from the ground up. Search by game or topic, and save the articles you want to return to.</p></div>
+      <div class="still" data-still="I" aria-hidden="true"></div>
+    </div>
+    <p class="notice">Check the label on each article. <strong>Verified</strong> articles list their sources. <strong>Demo</strong> articles are general advice that has not been tested in that game.</p>
+    <div class="filters">
+      <div class="filter-row">
+        <label><span class="sr">Search guides</span><input class="field" id="guideSearch" type="search" placeholder="Search guides" autocomplete="off"></label>
+        <label><span class="sr">Sort guides</span><select class="field" id="guideSort">
+          <option value="featured">Sort: Featured</option><option value="az">Sort: A to Z</option>
+          <option value="short">Sort: Shortest read</option><option value="long">Sort: Longest read</option>
+          <option value="saved">Sort: Favorites first</option>
+        </select></label>
+        <button class="chip" type="button" id="savedOnly" aria-pressed="false">Favorites only</button>
+      </div>
+      <div class="chips" id="guideGames" role="group" aria-label="Filter by game"></div>
+      <div class="chips" id="guideCats" role="group" aria-label="Filter by category"></div>
+    </div>
+    <p class="fine" id="guideCount" role="status"></p>
+    <div class="stories" id="guideList"></div>
+  </div>
+</section>
+
+<section class="view" data-view="article" aria-label="Guide article">
+  <div class="readbar" aria-hidden="true"><i id="readbar"></i></div>
+  <div class="page wrap" id="articleBody"></div>
+</section>
+
+<section class="view" data-view="tiers" aria-label="Tier lists">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Tier Lists</h1>
+        <p class="lead">A ranking is useful when you know why something sits where it does. Each list sets out its criteria, explains its tiers and admits what it cannot tell you.</p></div>
+      <div class="still" data-still="T" aria-hidden="true"></div>
+    </div>
+    <p class="notice">Demonstration rankings only. The entries are placeholders, not real units or items.</p>
+    <div class="filters">
+      <label><span class="sr">Search tier lists and entries</span><input class="field" id="tierSearch" type="search" placeholder="Search lists or entries" autocomplete="off"></label>
+      <div class="chips" id="tierGames" role="group" aria-label="Filter by game"></div>
+    </div>
+    <div class="stories" id="tierList"></div>
+  </div>
+</section>
+
+<section class="view" data-view="tier" aria-label="Tier list"><div class="page wrap" id="tierBody"></div></section>
+
+<section class="view" data-view="codes" aria-label="Codes">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Codes</h1>
+        <p class="lead">Check whether verified codes are available. Redemption guidance and source notes are below.</p></div>
+      <div class="still" data-still="X" aria-hidden="true"></div>
+    </div>
+    <p class="notice" id="codeNotice"></p>
+    <button type="button" class="btn small" data-jump="redeemGuide">How to redeem</button>
+    <div class="filters">
+      <label><span class="sr">Search codes</span><input class="field" id="codeSearch" type="search" placeholder="Search codes or rewards" autocomplete="off"></label>
+      <div class="chips" id="codeGames" role="group" aria-label="Choose a game"></div>
+      <div class="chips" id="codeStatus" role="group" aria-label="Filter by status"></div>
+    </div>
+    <div id="codeList" aria-live="polite"></div>
+    <div class="prose" id="redeemGuide"></div>
+  </div>
+</section>
+
+<section class="view" data-view="hubs" aria-label="Game hubs">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Game Hubs</h1>
+        <p class="lead">One place for each game: guides, strategy notes and what still needs checking. These five hubs are examples, not a promised coverage schedule.</p></div>
+      <div class="still" data-still="O" aria-hidden="true"></div>
+    </div>
+    <div class="arrows">
+      <button class="icon-btn" type="button" data-rail="-1" aria-label="Scroll games left">&#8592;</button>
+      <button class="icon-btn" type="button" data-rail="1" aria-label="Scroll games right">&#8594;</button>
+    </div>
+    <div id="pageHub"></div>
+  </div>
+</section>
+
+<section class="view" data-view="community" aria-label="Community"><div id="communityPage" class="community-page"></div></section>
+
+<section class="view" data-view="faq" aria-label="FAQ">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Questions</h1>
+        <p class="lead">What ASHIRA is, what is confirmed on this site and how to contribute.</p></div>
+      <div class="still" data-still="C" aria-hidden="true"></div>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="view" data-view="contact" aria-label="Contact">
+  <div class="page wrap">
+    <div class="page-head">
+      <div><h1 tabindex="-1">Contact</h1>
+        <p class="lead">Tell us where you are stuck, point out something wrong or get in touch about working together.</p></div>
+      <div class="still" data-still="C" aria-hidden="true"></div>
+    </div>
+    <div id="contactBody"></div>
+  </div>
+</section>
+
+<section class="view" data-view="missing" aria-label="Page not found">
+  <div class="page wrap">
+    <h1 tabindex="-1">Page not found.</h1>
+    <p class="lead">That page doesn't exist. Head back to the start.</p>
+    <a class="btn" href="#/home">Go home</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg viewBox="0 0 260 44" role="img" aria-label="ASHIRA"><use href="#wordmark"/></svg>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#/home">Home</a><a href="#/guides">Guides</a><a href="#/tiers">Tier Lists</a><a href="#/codes">Codes</a><a href="#/hubs">Game Hubs</a>
+      <a href="#/community">Community</a><a href="#/faq">FAQ</a><a href="#/contact">Contact</a><a href="#/ask">Ask Ashira</a>
+    </nav>
+    <div class="chips">
+      <button class="chip" type="button" data-begin>Replay the journey</button>
+      <button class="chip" type="button" id="motionPref" aria-pressed="false">Reduce motion</button>
+      <button class="chip" type="button" id="cursorPref" aria-pressed="true">Cursor ring</button>
+    </div>
+    <p class="fine">ASHIRA is an independent fan project. It is not affiliated with or endorsed by Roblox Corporation or any game developer. Game names belong to their owners.</p>
+    <p class="fine">&copy; <span id="year"></span> ASHIRA</p>
+  </div>
+</footer>
+</div>
+</main>
+
+<button class="icon-btn top" type="button" id="toTop" aria-label="Back to top">&#8593;</button>
+
+<!-- ================= OVERLAYS ================= -->
+<dialog id="searchDialog" aria-label="Search ASHIRA">
+  <div class="search-head">
+    <input class="field" id="siteSearch" type="search" placeholder="Search guides, games and FAQ" aria-label="Search the site" autocomplete="off">
+    <button class="btn small" type="button" data-close>Close</button>
+  </div>
+  <ul id="results"></ul>
+</dialog>
+
+
+
+<aside class="chat" id="chat" role="dialog" aria-label="Ask Ashira" inert>
+  <div class="chat-head">
+    <svg class="xmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33L20 7L33 33M12 23H28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="grow"><h2>Ask Ashira</h2><small>Local site search. Not AI, no live data.</small></div>
+    <button class="btn small" type="button" id="chatClear">Clear</button>
+    <button class="icon-btn" type="button" id="chatClose" aria-label="Close Ask Ashira">&#10005;</button>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="suggest" id="suggest"></div>
+  <form id="chatForm">
+    <input class="field" id="chatInput" placeholder="Ask about guides or codes" aria-label="Your question" autocomplete="off" maxlength="200">
+    <button class="btn small solid" type="submit">Send</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="content.js"></script>
+<script src="engine.js"></script>
+<script src="journey.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
